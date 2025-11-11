@@ -13,12 +13,6 @@ interface ToolCall {
   timestamp: number;
 }
 
-interface ThinkingChunk {
-  id: string;
-  content: string;
-  timestamp: number;
-}
-
 const EXAMPLE_PROMPTS = [
   "Research Notion, Obsidian, and Roam Research. Find pricing, create a comparison chart, and generate a PDF report.",
   "Analyze the top 3 AI coding assistants. Research pricing and features, create visualizations, and export a PDF.",
@@ -28,7 +22,7 @@ const EXAMPLE_PROMPTS = [
 export default function Home() {
   const [query, setQuery] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [thinking, setThinking] = useState<ThinkingChunk[]>([]);
+  const [thinking, setThinking] = useState<string>('');
   const [toolCalls, setToolCalls] = useState<ToolCall[]>([]);
   const [results, setResults] = useState<string>('');
   const [metrics, setMetrics] = useState({
@@ -64,7 +58,7 @@ export default function Home() {
 
     // Reset state
     setIsLoading(true);
-    setThinking([]);
+    setThinking('');
     setToolCalls([]);
     setResults('');
     setMetrics({
@@ -120,14 +114,7 @@ export default function Home() {
 
             switch (event.type) {
               case 'thinking':
-                setThinking((prev) => [
-                  ...prev,
-                  {
-                    id: Date.now().toString(),
-                    content: event.data.content,
-                    timestamp: Date.now(),
-                  },
-                ]);
+                setThinking((prev) => prev + event.data.content);
                 setMetrics((prev) => ({
                   ...prev,
                   thinkingTokens: prev.thinkingTokens + event.data.content.length,
@@ -309,20 +296,13 @@ export default function Home() {
               ref={thinkingRef}
               className="h-[600px] overflow-y-auto p-4 custom-scrollbar"
             >
-              {thinking.length === 0 ? (
+              {thinking === '' ? (
                 <p className="text-slate-400 text-sm">
                   Thinking process will appear here...
                 </p>
               ) : (
-                <div className="space-y-2">
-                  {thinking.map((chunk) => (
-                    <div
-                      key={chunk.id}
-                      className="text-sm text-slate-700 bg-slate-50 p-2 rounded"
-                    >
-                      {chunk.content}
-                    </div>
-                  ))}
+                <div className="text-sm text-slate-700 whitespace-pre-wrap">
+                  {thinking}
                 </div>
               )}
             </div>

@@ -19,7 +19,7 @@ A web application that demonstrates the Kimi K2 Thinking model's extended reason
 - **UI**: React 18
 - **Markdown Rendering**: react-markdown with GitHub Flavored Markdown
 - **PDF Generation**: pdf-lib
-- **API Integration**: Moonshot API (Kimi K2 Thinking)
+- **API Integration**: OpenRouter API (routing to Kimi K2 Thinking via Moonshot)
 - **Web Search**: Tavily API
 
 ## Tools Available to Kimi K2
@@ -39,7 +39,7 @@ Generate professional PDF reports with given content, sections, and data.
 
 - Node.js 18+ installed
 - npm or yarn package manager
-- Moonshot API key (for Kimi K2 Thinking model)
+- OpenRouter API key (for Kimi K2 Thinking model via Moonshot)
 - Tavily API key (for web search)
 
 ### Installation
@@ -62,7 +62,7 @@ Generate professional PDF reports with given content, sections, and data.
 
 4. Edit `.env.local` and add your API keys:
    ```
-   OPENDOOR_API_KEY=your_moonshot_api_key
+   OPENROUTER_API_KEY=your_openrouter_api_key
    TAVILY_API_KEY=your_tavily_api_key
    ```
 
@@ -128,11 +128,11 @@ Each column:
 
 ## API Integration
 
-### Moonshot API (Kimi K2)
+### OpenRouter API (Kimi K2 via Moonshot)
 
-The app uses the Moonshot API with the following configuration:
+The app uses the OpenRouter API which routes to Moonshot's Kimi K2 model:
 
-- **Model**: `moonshot-v1-auto` (Kimi K2 Thinking)
+- **Model**: `moonshotai/kimi-k2-thinking`
 - **Streaming**: Enabled for real-time responses
 - **Tools**: Three custom tools (web_search, analyze_data, create_pdf_report)
 - **Temperature**: 0.7 for balanced creativity and accuracy
@@ -165,7 +165,7 @@ npm run start
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `OPENDOOR_API_KEY` | Moonshot API key for Kimi K2 model | Yes |
+| `OPENROUTER_API_KEY` | OpenRouter API key (routes to Kimi K2 via Moonshot) | Yes |
 | `TAVILY_API_KEY` | Tavily API key for web search | Yes |
 
 ## Metrics Tracked
